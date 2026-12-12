@@ -24,3 +24,12 @@ async function ensureDefaultSections() {
 
 chrome.runtime.onInstalled.addListener(ensureDefaultSections);
 chrome.runtime.onStartup.addListener(ensureDefaultSections);
+
+// add the version to the action title, titles set via setTitle reset on browser restart so also run on startup
+function setActionTitle() {
+    const { version, action } = chrome.runtime.getManifest();
+    chrome.action.setTitle({ title: `${ action.default_title } v${ version }` });
+}
+
+chrome.runtime.onInstalled.addListener(setActionTitle);
+chrome.runtime.onStartup.addListener(setActionTitle);
